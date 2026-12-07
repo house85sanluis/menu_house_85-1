@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+      <script src="https://cdn.tailwindcss.com"></script>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>House 85 – Fries and Burger</title>
@@ -137,14 +139,32 @@ body.lock{overflow:hidden}
 .soc svg{width:24px;height:24px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.brand{justify-content:center}.hero p{margin:8px auto 20px}.ufo{animation-name:fly2m}}
 @keyframes fly2m{0%,100%{transform:translateX(0) rotate(-6deg)}50%{transform:translateX(min(60vw,230px)) rotate(6deg)}}
+
+        .wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:45;width:clamp(54px,6vw,72px);aspect-ratio:1/1;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 10px 25px -5px #25d366aa;animation:waBounce 2.2s ease-in-out infinite}
+.wa-float svg{width:56%;height:56%}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:waRing 2.2s ease-out infinite;pointer-events:none}
+.wa-float:hover,.wa-float:focus-visible{animation:none;transform:scale(1.1);background:#1ebe5a}
+.wa-tip{position:absolute;right:calc(100% + 12px);background:#0a0c0b;color:#f1f3ee;border:1.5px solid #8dc63f;font:600 .85rem Outfit,sans-serif;padding:7px 12px;border-radius:12px;white-space:nowrap;opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none}
+.wa-float:hover .wa-tip{opacity:1;transform:none}
+body.lock .wa-float{display:none}
+@keyframes waBounce{0%,55%,100%{transform:translateY(0)}64%{transform:translateY(-18px)}73%{transform:translateY(0)}81%{transform:translateY(-8px)}89%{transform:translateY(0)}}
+@keyframes waRing{0%,55%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@media(hover:none){.wa-tip{display:none}}
 </style>
 </head>
 <body>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a class="wa-float" href="https://wa.me/573222225002?text=Hola%20House%2085%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-tip">¡Escríbenos al 322 222 5002!</span></a>
+
 <header>
 <a href="#top"><img src="logo.jpg" alt="Logo House 85"></a>
     <nav><a href="#menu">Menú</a><a href="#opinar">Opina</a><a href="#contacto">Contacto</a></nav>
     <button class="cartbtn" id="openCart" aria-label="Abrir carrito">🛒 Carrito <b id="cnt">0</b></button>
 </header>
+
+
+
 
 <section class="hero" id="top">
 <div class="hl">
@@ -177,7 +197,7 @@ body.lock{overflow:hidden}
 <h2>Contacto</h2>
 <div class="grid" id="cg">
 <div class="tile"><div class="ic">📍</div><h3>Ubicación</h3><p>Cra. 6 Este #98-85<br>Chapinero, Bogotá</p><a class="btn" id="mapA" target="_blank" rel="noopener">Cómo llegar</a></div>
-<div class="tile"><div class="ic">💬</div><h3>WhatsApp</h3><p>Pedidos y preguntas<br>302 399 2857</p><a class="btn pulse" id="waA" target="_blank" rel="noopener" style="background:#25d366">Escríbenos</a></div>
+<div class="tile"><div class="ic">💬</div><h3>WhatsApp</h3><p>Pedidos y preguntas<br>3222225002</p><a class="btn pulse" id="waA" target="_blank" rel="noopener" style="background:#25d366">Escríbenos</a></div>
 <div class="tile"><div class="ic">✨</div><h3>Redes sociales</h3><p>Síguenos para ver novedades</p><div class="soc" id="soc"></div></div>
 </div>
 </section>
@@ -189,9 +209,11 @@ body.lock{overflow:hidden}
 <div class="hd"><h2>Tu pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
 <div id="lines"></div>
 <div class="ft">
+
 <div class="tot"><span>Total</span><span id="tot">$0</span></div>
 <div class="row"><input id="nm" placeholder="Tu nombre"><select id="tp"><option>Domicilio</option><option>Recoger</option><option>En el local</option></select></div>
-<input id="ad" placeholder="Dirección (si es domicilio)">
+<input id="ad" placeholder="Dirección o indicaciones">
+<input id="mesa" placeholder="Número de mesa *" maxlength="10" autocomplete="off" hidden style="animation:pop .4s">
 <input id="nt" placeholder="Notas: sin cebolla, salsa, etc.">
 <button class="btn" id="send" disabled>Enviar pedido por WhatsApp</button>
 </div>
@@ -199,50 +221,61 @@ body.lock{overflow:hidden}
 <div id="toast"></div>
 
 <script>
-const PHONE="573023992857";
-const MAPS="https://www.google.com/maps/dir//House+85,+Cra.+6+Este+%2398-85,+Chapinero,+Bogot%C3%A1/@4.6923776,-74.0425728,14z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x8e3f91004952de8b:0x6a718a82175a6df9!2m2!1d-74.0208795!2d4.6701976?entry=ttu&g_ep=EgoyMDI2MTAyNy4wIKXMDSoASAFQAw%3D%3D";
+const PHONE="573222225002";
+const MAPS="https://www.google.com/maps/place/House+85/@4.6701856,-74.0234246,17z/data=!3m1!4b1!4m6!3m5!1s0x8e3f91004952de8b:0x6a718a82175a6df9!8m2!3d4.6701856!4d-74.0208443!16s%2Fg%2F11lp6bl2sn?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D";
 // Cambia por el enlace directo de reseñas de tu ficha de Google (g.page/r/…/review) cuando lo tengas
 const REVIEW="https://www.google.com/maps/search/?api=1&query=House+85+Cra.+6+Este+98-85+Bogot%C3%A1";
-const SOCIAL=[["Instagram","https://www.instagram.com/"],["Facebook","https://www.facebook.com/"],["TikTok","https://www.tiktok.com/"]];
+const SOCIAL=[["Instagram","https://www.instagram.com/house_85_?utm_source=qr&dlrf=MWVvbHJnejZraW90MQ=="],["Facebook","https://www.facebook.com/share/1EGeu1QW4q/"],["TikTok","https://www.tiktok.com/@house_8578?_r=1&_t=ZS-9BPbiMULDWe"]];
 
 const S=(n,d,a,b)=>({n,d,v:[["Sola",a],["Combo",b]]});
 const O=(n,d,p,x)=>({n,d,v:[["",p]],x});
-const SZ=["Personal","Mediana","Grande"],T=[21000,27000,41000],E=[24000,30000,44000];
+const SZ=["Personal","Mediana","Grande"],T=[22000,28000,42000],E=[24000,31000,45000];
 const PZ=(n,p)=>({n,d:p==T?"Tradicional":"Especial",v:SZ.map((s,i)=>[s,p[i]])});
 const SAL=["BBQ clásica","Miel mostaza","Parmesana","BBQ picante"];
+
 const CATS=[
+
 {id:"hot",t:"Hot Dogs",i:[
 S("Hot Dog Sencillo","Salchicha americana, pan artesanal de perro, maíz, cebolla, queso gratinado, ripio, huevo de codorniz y salsas.",12000,17000),
 S("Hot Dog Especial","Hot dog sencillo con tocineta y elección de carne o pollo desmechado.",16000,19000),
 S("Hot Dog 360","Salchicha americana, pan artesanal, queso, tocineta, doble huevo de codorniz, ripio, salsas, carne y pollo.",21000,23000)]},
+
 {id:"ham",t:"Hamburguesas",i:[
-S("Hamburguesa Sencilla Res","125 g de carne de res, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",17500,22000),
-S("Hamburguesa Sencilla Pollo","Filete de pechuga, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",18000,22000),
-S("Hamburguesa Doble Carne","Doble carne (250 g), pan artesanal, tocineta, queso, salsa de la casa y vegetales.",22000,26000),
-S("Hamburguesa Doble Pollo","Doble filete de pechuga, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",23000,27000),
-S("Hamburguesa Mixta","Filete de pollo y carne de res, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",23000,27000),
-S("Hamburguesa Pollo y Champiñones","Filete de pechuga en salsa de champiñones, pan artesanal, tocineta, queso y vegetales.",22000,26000),
-S("Hamburguesa House 85","Doble carne, filete de pollo, chorizo santandereano, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",29000,33000),
-S("Hamburguesa Especial","Carne y pollo desmechado, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",22000,26000),
-S("Hamburguesa Chicharrón","Panceta de cerdo crujiente, pan artesanal, queso, salsa de la casa y vegetales.",23000,27000),
-S("Hamburguesa Quillera","Carne de res, queso costeño, plátano maduro, pan artesanal, salsa de la casa y vegetales.",22000,26000)]},
+S("Hamburguesa Sencilla Res","125 g de carne de res, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",18500,23000),
+S("Hamburguesa Sencilla Pollo","Filete de pechuga, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",19000,23000),
+S("Hamburguesa Doble Carne","Doble carne (250 g), pan artesanal, tocineta, queso, salsa de la casa y vegetales.",23000,27000),
+S("Hamburguesa Doble Pollo","Doble filete de pechuga, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",24000,28000),
+S("Hamburguesa Mixta","Filete de pollo y carne de res, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",24000,28000),
+S("Hamburguesa Pollo y Champiñones","Filete de pechuga en salsa de champiñones, pan artesanal, tocineta, queso y vegetales.",23000,27000),
+S("Hamburguesa House 85","Doble carne, filete de pollo, chorizo santandereano, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",30000,34000),
+S("Hamburguesa Especial","Carne y pollo desmechado, pan artesanal, tocineta, queso, salsa de la casa y vegetales.",23000,27000),
+S("Hamburguesa Chicharrón","Panceta de cerdo crujiente, pan artesanal, queso, salsa de la casa y vegetales.",24000,28000),
+S("Hamburguesa Quillera","Carne de res, queso costeño, plátano maduro, pan artesanal, salsa de la casa y vegetales.",23000,27000)]},
+
 {id:"ali",t:"Alitas",n:"Incluyen papa criolla o francesa. Escoge tu salsa.",i:[
-{n:"8 piezas de alas",d:"+ papa criolla o francesa",v:[["",22000]],x:SAL},
-{n:"12 piezas de alas",d:"+ papa criolla o francesa",v:[["",27000]],x:SAL},
-{n:"16 piezas de alas",d:"+ papa criolla o francesa",v:[["",32000]],x:SAL}]},
+{n:"8 piezas de alas",d:"+ papa criolla o francesa",v:[["",23000]],x:SAL},
+{n:"12 piezas de alas",d:"+ papa criolla o francesa",v:[["",28000]],x:SAL},
+{n:"16 piezas de alas",d:"+ papa criolla o francesa",v:[["",33000]],x:SAL}]},
+
 {id:"piz",t:"Pizza House",n:"Elige el tamaño de cada pizza.",i:[
 ...["Pollo y champiñón","Hawaiana","Tocineta y maíz","Mexicana","Pollo teriyaki","Pollo BBQ","Margarita","Americana"].map(n=>PZ("Pizza "+n,T)),
 ...["Pollo - tocineta","Carnívora","Carne endiablada","Pepperoni","3 quesos","Costillas BBQ y maíz","New Yorker","Carbonara"].map(n=>PZ("Pizza "+n,E))]},
-{id:"las",t:"Lasañas",i:[O("Lasaña solo carne","",18000),O("Lasaña solo pollo","",18000),O("Lasaña mixta","",21000)]},
+
+{id:"las",t:"Lasañas",i:[O("Lasaña solo carne","",19000),O("Lasaña solo pollo","",19000),O("Lasaña mixta","",22000)]},
+
 {id:"man",t:"Manjares",i:[
-O("House Costillas BBQ","",22000),O("Tostón de plátano","",19000),O("Papa francesa o criolla con chorizo","",7500),
-O("Pasta Alfredo con pollo y tocineta","",20000),O("Pasta boloñesa","",20000),O("Pasta ranchera","",20000),
-O("Pasta con pollo y champiñones","",20000),O("Mazorcada","",20000),O("Picada familiar","",60000)]},
+O("House Costillas BBQ","",23000),O("Tostón de plátano","",20000),O("Papa francesa o criolla con chorizo","",8500),
+O("Pasta Alfredo con pollo y tocineta","",21000),O("Pasta boloñesa","",21000),O("Pasta ranchera","",21000),
+O("Pasta con pollo y champiñones","",21000),O("Mazorcada","",21000),O("Picada familiar","",61000)]},
+
 {id:"cor",t:"Cortes",n:"300 g, acompañados con papa criolla o francesa, arroz o ensalada.",i:[
-O("Pechuga gratinada","",25000),O("Pechuga en salsa de champiñones","",26000),O("Pechuga hawaiana","",25000),
-O("Baby beef","",27000),O("Churrasco","",26000),O("Punta de anca","",28000),O("Costillas de cerdo","",28000)]},
-{id:"sal",t:"Salchipapas",i:[O("Salchipapa sencilla","",11000),O("Salchipapa doble","",18000),O("Salchipapa especial","",25000),O("Salchipapa House 85","",32000),O("Salchiburger","",25000)]},
+O("Pechuga gratinada","",26000),O("Pechuga en salsa de champiñones","",27000),O("Pechuga hawaiana","",26000),
+O("Baby beef","",28000),O("Churrasco","",25000),O("Punta de anca","",29000),O("Costillas de cerdo","",29000)]},
+
+{id:"sal",t:"Salchipapas",i:[O("Salchipapa sencilla","",11000),O("Salchipapa doble","",18000),O("Salchipapa especial","",26000),O("Salchipapa House 85","",33000),O("Salchiburger","",26000)]},
+
 {id:"are",t:"Arepas",i:[O("Arepa con chorizo","",7500),O("Arepa jamón y queso","",6000),O("Arepa mixta","",10000),O("Arepa especial","",13000),O("Arepaburguer","",17000),O("Arepas burguer mixta","",22000),O("House arepa burger doble","",21000)]},
+
 {id:"beb",t:"Bebidas",i:[O("Gaseosa Coca-Cola 237 ml","",2500),O("Gaseosa Coca-Cola 350 ml","",3500),O("Gaseosa 1.5 L","",6000),O("Jugo Hit 1 L","",6000),O("Jugo Hit personal","",3000),O("Agua mineral","",3000),O("Cerveza Águila","",4000),O("Cerveza Poker","",4000),O("Coronita","",5000),O("Refajo personal","",7000),O("Refajo 1.5 L","",14000),O("Michelada","",14500)]}
 ];
 
@@ -260,6 +293,7 @@ return `<div class="item" data-k="${k}"><div><h3>${it.n}</h3>${it.d?`<small>${it
 <div class="opts">${it.v.length>1?it.v.map((v,vi)=>`<button class="chip${vi?"":" on"}" data-vi="${vi}">${v[0]} ${f(v[1])}</button>`).join(""):""}
 ${it.x?`<select aria-label="Salsa">${it.x.map(x=>`<option>${x}</option>`).join("")}</select>`:""}</div></div>
 <button class="add"><span>Agregar</span><span class="pr">${f(it.v[0][1])}</span></button></div>`}).join("")}</div></section>`).join("");
+
 
 $("#menu").addEventListener("click",e=>{
 const row=e.target.closest(".item");if(!row)return;
@@ -285,10 +319,14 @@ const open=o=>{$("#cart").classList.toggle("on",o);$("#ov").classList.toggle("on
 $("#openCart").onclick=()=>open(true);$("#closeCart").onclick=$("#ov").onclick=()=>open(false);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1600)}
 
+$("#tp").onchange=()=>{const l=$("#tp").value==="En el local";$("#mesa").hidden=!l;if(l)$("#mesa").focus()};
 $("#send").onclick=()=>{
+
+if($("#tp").value==="En el local"&&!$("#mesa").value.trim()){toast("Indica tu número de mesa 🪑");$("#mesa").focus();return}
 const t=cart.reduce((a,l)=>a+l.q*l.p,0),tp=$("#tp").value;
 let m="Hola House 85 👽, quiero hacer este pedido:\n\n"+cart.map(l=>`• ${l.q}x ${l.n}${l.l?" ("+l.l+")":""} – ${f(l.p*l.q)}`).join("\n")+`\n\n*Total: ${f(t)}*\nTipo: ${tp}`;
 if($("#nm").value)m+="\nNombre: "+$("#nm").value;
+if(tp==="En el local")m+="\nMesa: "+$("#mesa").value.trim();
 if($("#ad").value&&tp==="Domicilio")m+="\nDirección: "+$("#ad").value;
 if($("#nt").value)m+="\nNotas: "+$("#nt").value;
 openUrl("https://wa.me/"+PHONE+"?text="+encodeURIComponent(m))};
